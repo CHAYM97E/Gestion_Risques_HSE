@@ -71,19 +71,26 @@
 
                 <!-- Contrôles de la caméra -->
                 <div class="mt-4 grid grid-cols-2 md:grid-cols-4 gap-3">
-                    <button class="bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded flex items-center justify-center">
-                        <i class="fas fa-expand-arrows-alt mr-2"></i> Plein écran
+                    <button 
+                        class="bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded flex items-center justify-center"
+                        onclick="window.location.href='http://127.0.0.1:5000/'"
+                    >
+                        <i class="fas fa-arrow-left mr-2"></i> Retour
                     </button>
-                    <button class="bg-gray-600 hover:bg-gray-700 text-white py-2 px-4 rounded flex items-center justify-center">
+                    <button 
+                        class="bg-gray-600 hover:bg-gray-700 text-white py-2 px-4 rounded flex items-center justify-center"
+                        onclick="captureFrame()"
+                    >
                         <i class="fas fa-camera mr-2"></i> Capture
                     </button>
+
                     <button class="bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded flex items-center justify-center">
                         <i class="fas fa-record-vinyl mr-2"></i> Enregistrer
                     </button>
                     <select class="bg-gray-200 border border-gray-300 text-gray-700 py-2 px-4 rounded">
                         <option>Caméra 1 (Principale)</option>
                         <option>Caméra 2 (Entrée)</option>
-                        <option>Caméra 3 (Atelier)</option>
+                        <option>Caméra 3 (Usine)</option>
                         <option>Caméra 4 (Extérieur)</option>
                     </select>
                 </div>
@@ -343,25 +350,26 @@
 
         // Fonction pour vérifier les équipements manquants et afficher une alerte
         function checkMissingEquipment(detections) {
-            // Liste d'équipements obligatoires
-            const requiredEquipment = ["helmet", "vest"];
-            
-            // Vérifier quels équipements obligatoires sont détectés
-            const detectedLabels = detections.map(d => d.label.toLowerCase());
-            
-            // Trouver les équipements manquants
-            const missingEquipment = requiredEquipment.filter(eq => !detectedLabels.includes(eq));
-            
-            if (missingEquipment.length > 0) {
-                // Afficher une alerte pour les équipements manquants
-                const firstMissing = equipmentMap[missingEquipment[0]] || { type: missingEquipment[0] };
-                document.getElementById('alert-zone').classList.remove('hidden');
-                document.getElementById('alert-message').textContent = `Alerte: ${firstMissing.type} manquant détecté!`;
-            } else {
-                // Tout est conforme, cacher l'alerte
-                document.getElementById('alert-zone').classList.add('hidden');
-            }
-        }
+    // Liste officielle des PPE
+          const requiredEquipment = ["helmet", "vest", "gloves", "boots", "goggles"];
+    
+    // Labels détectés
+          const detectedLabels = detections.map(d => d.label.toLowerCase());
+    
+    // Équipements manquants
+          const missingEquipment = requiredEquipment.filter(eq => !detectedLabels.includes(eq));
+    
+          if (missingEquipment.length > 0) {
+        // Afficher tous les équipements manquants
+        const missingNames = missingEquipment.map(eq => equipmentMap[eq]?.type || eq);
+        document.getElementById('alert-zone').classList.remove('hidden');
+        document.getElementById('alert-message').textContent = `Alerte: ${missingNames.join(", ")} manquant(s) détecté(s)!`;
+          } else {
+        // Tout est conforme
+        document.getElementById('alert-zone').classList.add('hidden');
+      }
+    }
+
 
         // Fonction de secours pour simuler des détections si l'API échoue
         function simulateDetections() {
@@ -408,6 +416,26 @@
         // Récupérer les détections toutes les 2 secondes
         fetchDetections();
         setInterval(fetchDetections, 2000);
+
+        function captureFrame() {
+            const videoImg = document.getElementById('video-feed');
+            const canvas = document.createElement('canvas');
+            canvas.width = videoImg.naturalWidth || videoImg.width;
+            canvas.height = videoImg.naturalHeight || videoImg.height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(videoImg, 0, 0, canvas.width, canvas.height);
+
+            canvas.toBlob(function(blob) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `capture_${new Date().toISOString().replace(/[:.]/g, '-')}.png`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }, 'image/png');
+        }
     </script>
     <a href="/dashboard">Voir le dashboard</a>
 </body>

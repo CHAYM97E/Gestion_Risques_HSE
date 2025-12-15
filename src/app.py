@@ -1,58 +1,63 @@
-from flask import Flask, render_template, Response, jsonify, stream_with_context
+from flask import Flask, render_template, Response, jsonify
 import cv2
 import pandas as pd
-from detect import detect,init_models
-from log import read_logs
+import random
+from datetime import datetime
+
+import detect  # on importe le module entier pour accéder aux variables globales
 
 app = Flask(__name__, template_folder="../frontend")
-init_models()
+
+# Initialiser les modèles
+detect.init_models()
+print("✅ Modèle PPE chargé :", detect.yolo_model.model)
+
+
 def generate_frames():
     cap = cv2.VideoCapture(0)
     while True:
         success, frame = cap.read()
         if not success:
             break
-        frame = detect(frame)
+        frame = detect.detect(frame)
         _, buffer = cv2.imencode(".jpg", frame)
         frame = buffer.tobytes()
         yield (b'--frame\r\n'
                b'Content-Type: image/jpeg\r\n\r\n' + frame + b'\r\n')
 
+
 @app.route('/')
 def index():
     return render_template('index.html')
+
 
 @app.route('/video_feed')
 def video_feed():
     return Response(generate_frames(),
                     mimetype='multipart/x-mixed-replace; boundary=frame')
+
+
 @app.route('/get_detections')
 def get_detections():
-    # Récupérer les détections les plus récentes depuis les logs
-    recent_logs = read_logs()  # Récupérer les 10 derniers logs
-    
-    # Filtrer pour ne récupérer que les logs d'équipement
+    recent_logs = detect.read_logs()
     equipment_logs = [log for log in recent_logs if log.get('equipement') != 'None' and log.get('equipement')]
-    
-    # Transformer les données pour le format front-end
+
     detections = []
     for log in equipment_logs:
-        # Éviter les doublons en vérifiant si l'équipement est déjà dans la liste
         if not any(d['label'] == log['equipement'] for d in detections):
             detections.append({
                 'label': log['equipement'],
-                'confidence': 0.85 + (random.random() * 0.15)  # Simuler un niveau de confiance entre 85% et 100%
+                'confidence': 0.85 + (random.random() * 0.15)
             })
-    
-    # Si on a des données de FPS ou de performance, on peut les ajouter ici
-    # Pour l'instant, on utilise une valeur aléatoire
+
     fps = random.randint(22, 28)
-    
+
     return jsonify({
         'detections': detections,
         'fps': fps,
         'timestamp': datetime.now().strftime('%Y-%m-%d %H:%M:%S')
     })
+
 
 # N'oubliez pas d'ajouter cette importation en haut du fichier
 import random
@@ -158,5 +163,6 @@ from datetime import datetime
 
 
 if __name__ == '__main__':
-    app.run(debug=True, threaded=True, host='0.0.0.0')
+    app.run(debug=True, threaded=True, host='0.0.0.0', port=5001)
+
 
