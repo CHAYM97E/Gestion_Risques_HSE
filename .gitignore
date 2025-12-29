@@ -37,7 +37,10 @@ app.log
 
 # Datasets & models (IMPORTANT)
 SH17dataset/
+
 *.pt
+*.onnx
+
 
 # YOLO models (local)
 src/models/
