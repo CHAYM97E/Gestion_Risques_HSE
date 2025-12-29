@@ -2,10 +2,10 @@
 import os
 import cv2
 import torch
-import numpy as np
+import numpy as np 
 from torchvision import transforms
 
-def load_face_database(face_model, mtcnn, known_faces_path=r"C:\Users\ADMIN\Desktop\Projet_Info\Safe-ZoneAI\data\known_faces"):
+def load_face_database(face_model, mtcnn, known_faces_path=r"C:\Users\ADMIN\Desktop\Projet_Info\Detection_real_time\data\known_faces"):
     print("Chemin utilisé pour known_faces:", known_faces_path)
     face_db = {}
     for person_name in os.listdir(known_faces_path):

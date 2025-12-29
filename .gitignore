@@ -35,3 +35,9 @@ dist/
 app.log
 
 
+# Datasets & models (IMPORTANT)
+SH17dataset/
+*.pt
+
+# YOLO models (local)
+src/models/

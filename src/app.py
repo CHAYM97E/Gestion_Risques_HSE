@@ -65,7 +65,7 @@ import random
 
 @app.route('/dashboard')
 def dashboard():
-    logs = read_logs()
+    logs = detect.read_logs()
     
     # Regroupement des détections par personne et équipement
     persons_data = {}
@@ -103,13 +103,13 @@ def dashboard():
         
         # Traitement des détections d'équipements
         if equipement != 'None' and equipement:
-            # Correspondance entre les noms de modèle et les noms français
+            # Correspondance entre les noms de modèle SH17 et les noms français
             equipment_map = {
                 "helmet": "casque",
-                "vest": "gilet",
+                "safety-vest": "gilet",
                 "gloves": "gants", 
-                "boots": "bottes",
-                "goggles": "lunettes"
+                "shoes": "bottes",
+                "glasses": "lunettes"
             }
             
             fr_equipment = equipment_map.get(equipement.lower(), equipement.lower())
