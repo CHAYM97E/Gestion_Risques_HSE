@@ -6,7 +6,8 @@ def main():
     init_models()
 
     # Chemin de l’image test
-    test_image_path = "C:/Users/samar/OneDrive/Desktop/pfe/known_faces/ahmed/ali.jpg"
+    test_image_path = r"C:\Users\ADMIN\OneDrive - Université Mohammed VI Polytechnique\Desktop\Projet_Info\Detection_real_time\data\known_faces\PERSONNE1\image1.png"
+
 
     # Charge l’image
     frame = cv2.imread(test_image_path)

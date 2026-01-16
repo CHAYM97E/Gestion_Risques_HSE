@@ -45,12 +45,12 @@
         }
         
         .dashboard-header {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            background: linear-gradient(135deg, #00A651 0%, #008040 100%);
             color: white;
             border-radius: 10px;
             padding: 20px;
             margin-bottom: 20px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 15px rgba(0, 166, 81, 0.3);
             position: relative;
             overflow: hidden;
         }
@@ -604,7 +604,13 @@
 <body>
     <div class="container">
         <div class="dashboard-header position-relative">
-            <h1><i class="fas fa-hard-hat me-2"></i> Dashboard de Sécurité EPI</h1>
+            <div class="d-flex align-items-center mb-2">
+                <svg style="height: 40px; width: auto; margin-right: 15px;" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+                    <text x="10" y="40" font-family="Arial, sans-serif" font-size="36" font-weight="bold" fill="white">OCP</text>
+                    <circle cx="170" cy="30" r="15" fill="#FFCC00"/>
+                </svg>
+                <h1 class="mb-0"><i class="fas fa-hard-hat me-2"></i> Dashboard de Sécurité EPI</h1>
+            </div>
             <p class="mb-0">Surveillance en temps réel des équipements de protection individuelle</p>
             <button class="refresh-btn" onclick="refreshDashboard()">
                 <i class="fas fa-sync-alt"></i>
@@ -913,8 +919,15 @@
             </div>
         </div>
         
-        <footer class="text-center text-muted mb-4">
-            <p>&copy; 2025 Système de détection d'équipements de protection individuelle</p>
+        <footer class="text-center text-muted mb-4" style="background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%); color: white; padding: 20px; border-radius: 10px; margin-top: 20px; border-top: 3px solid #00A651;">
+            <div class="mb-2">
+                <svg style="height: 30px; width: auto; margin: 0 auto;" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+                    <text x="10" y="40" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="white">OCP</text>
+                    <circle cx="170" cy="30" r="12" fill="#FFCC00"/>
+                </svg>
+            </div>
+            <p class="mb-1">Système de détection d'équipements de protection individuelle</p>
+            <p>&copy; 2025 OCP Group. Tous droits réservés.</p>
         </footer>
     </div>
 

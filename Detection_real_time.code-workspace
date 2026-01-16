@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"name": "Detection_real_time",
+			"path": "."
+		},
+		{
+			"name": "SH17dataset",
+			"path": "../../SH17dataset"
+		}
+	],
+	"settings": {}
+}

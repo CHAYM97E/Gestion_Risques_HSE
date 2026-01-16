@@ -90,7 +90,8 @@ def init_models(model_path=None):
     face_db = load_face_database(
         face_model,
         mtcnn,
-        known_faces_path=r"C:\Users\ADMIN\Desktop\Projet_Info\Detection_real_time\data\known_faces"
+        known_faces_path=r"C:\Users\ADMIN\OneDrive - Université Mohammed VI Polytechnique\Desktop\Projet_Info\Detection_real_time\data\known_faces"
+
     )
 
 # NEW: Optional function to fine-tune the YOLO model on PPE data (if detections are still poor)
@@ -178,16 +179,16 @@ def detect(frame):
     # Séparer les personnes et les EPI
     persons = []
     ppe_detections = []
-    
+
     for det in results.boxes.data:
         x1, y1, x2, y2, score, class_id = det[:6]
         x1, y1, x2, y2 = map(int, (x1, y1, x2, y2))
         label = yolo_model.names[int(class_id)].lower()
         confidence = float(score)
-        
+
         if confidence < PPE_CONFIDENCE_THRESHOLD:
             continue
-        
+
         # Détecter les personnes
         if label == "person":
             persons.append({
@@ -221,7 +222,7 @@ def detect(frame):
     # Face detection part - Utiliser aussi comme détection de personnes si YOLO ne détecte pas "person"
     frame_rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
     face_boxes, face_probs = mtcnn.detect(frame_rgb)
-    
+
     # Si aucune personne n'est détectée par YOLO mais qu'on détecte des visages, utiliser les visages comme personnes
     if not persons and face_boxes is not None and len(face_boxes) > 0:
         for face_box in face_boxes:

@@ -11,23 +11,115 @@
     <!-- Intégration de Chart.js pour les graphiques -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
     <style>
+        :root {
+            --ocp-green: #00A651;
+            --ocp-yellow: #FFCC00;
+            --ocp-red: #E30613;
+            --ocp-dark-green: #008040;
+            --ocp-light-green: #B8E6D1;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+        }
+        
         .pulse {
             animation: pulse 2s infinite;
         }
         @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
-            70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+            0% { box-shadow: 0 0 0 0 rgba(227, 6, 19, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(227, 6, 19, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(227, 6, 19, 0); }
+        }
+        
+        .ocp-nav {
+            background: linear-gradient(135deg, var(--ocp-green) 0%, var(--ocp-dark-green) 100%);
+            box-shadow: 0 4px 15px rgba(0, 166, 81, 0.3);
+        }
+        
+        .ocp-card {
+            background: white;
+            border-left: 4px solid var(--ocp-green);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .ocp-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 166, 81, 0.15);
+        }
+        
+        .ocp-btn-primary {
+            background: linear-gradient(135deg, var(--ocp-green) 0%, var(--ocp-dark-green) 100%);
+            border: none;
+            transition: all 0.3s ease;
+        }
+        
+        .ocp-btn-primary:hover {
+            background: linear-gradient(135deg, var(--ocp-dark-green) 0%, var(--ocp-green) 100%);
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(0, 166, 81, 0.3);
+        }
+        
+        .ocp-btn-danger {
+            background: var(--ocp-red);
+            border: none;
+            transition: all 0.3s ease;
+        }
+        
+        .ocp-btn-danger:hover {
+            background: #C20511;
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(227, 6, 19, 0.3);
+        }
+        
+        .ocp-logo {
+            height: 40px;
+            width: auto;
+            margin-right: 10px;
+        }
+        
+        .ocp-footer {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #ffffff;
+            padding: 20px 0;
+            margin-top: 40px;
+            border-top: 3px solid var(--ocp-green);
+        }
+        
+        .stat-card-green {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-left: 4px solid var(--ocp-green);
+        }
+        
+        .stat-card-yellow {
+            background: linear-gradient(135deg, #fff9e6 0%, #ffe082 100%);
+            border-left: 4px solid var(--ocp-yellow);
+        }
+        
+        .stat-card-blue {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-left: 4px solid #2196F3;
+        }
+        
+        .stat-card-purple {
+            background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+            border-left: 4px solid #9C27B0;
         }
     </style>
 </head>
 <body class="bg-gray-100 min-h-screen">
     <div class="container mx-auto px-4 py-8">
         <!-- Barre de navigation -->
-        <nav class="bg-blue-600 text-white rounded-lg shadow-lg p-4 mb-6 flex justify-between items-center">
+        <nav class="ocp-nav text-white rounded-lg shadow-lg p-4 mb-6 flex justify-between items-center">
             <div class="flex items-center space-x-3">
-                <i class="fas fa-shield-alt text-2xl"></i>
-                <h1 class="text-xl font-bold">Détection des Équipements de Sécurité</h1>
+                <!-- OCP Logo -->
+                <svg class="ocp-logo" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+                    <text x="10" y="40" font-family="Arial, sans-serif" font-size="36" font-weight="bold" fill="white">OCP</text>
+                    <circle cx="170" cy="30" r="15" fill="#FFCC00"/>
+                </svg>
+                <h1 class="text-xl font-bold">Système de Détection des Équipements de Sécurité</h1>
             </div>
             <div class="flex space-x-4">
                 <a href="#" class="hover:underline flex items-center active" id="live-link">
@@ -55,7 +147,7 @@
 
         <div class="flex flex-col lg:flex-row gap-6">
             <!-- Colonne principale avec le flux vidéo -->
-            <div class="lg:w-2/3 bg-white rounded-lg shadow-lg p-4">
+            <div class="lg:w-2/3 ocp-card rounded-lg p-4">
                 <div class="flex justify-between items-center mb-4">
                     <h2 class="text-xl font-semibold text-gray-800">Flux Vidéo de Surveillance</h2>
                     <div class="flex items-center">
@@ -72,7 +164,7 @@
                 <!-- Contrôles de la caméra -->
                 <div class="mt-4 grid grid-cols-2 md:grid-cols-4 gap-3">
                     <button 
-                        class="bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded flex items-center justify-center"
+                        class="ocp-btn-primary text-white py-2 px-4 rounded flex items-center justify-center"
                         onclick="window.location.href='http://127.0.0.1:5000/'"
                     >
                         <i class="fas fa-arrow-left mr-2"></i> Retour
@@ -84,7 +176,7 @@
                         <i class="fas fa-camera mr-2"></i> Capture
                     </button>
 
-                    <button class="bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded flex items-center justify-center">
+                    <button class="ocp-btn-danger text-white py-2 px-4 rounded flex items-center justify-center">
                         <i class="fas fa-record-vinyl mr-2"></i> Enregistrer
                     </button>
                     <select class="bg-gray-200 border border-gray-300 text-gray-700 py-2 px-4 rounded">
@@ -99,30 +191,30 @@
             <!-- Colonne latérale avec statistiques -->
             <div class="lg:w-1/3 flex flex-col gap-6">
                 <!-- Status de la détection -->
-                <div class="bg-white rounded-lg shadow-lg p-4">
+                <div class="ocp-card rounded-lg p-4">
                     <h3 class="text-lg font-semibold text-gray-800 mb-3">État du Système</h3>
                     <div class="grid grid-cols-2 gap-4">
-                        <div class="bg-blue-50 p-3 rounded-lg flex flex-col items-center">
+                        <div class="stat-card-blue p-3 rounded-lg flex flex-col items-center">
                             <span class="text-blue-600 font-semibold">Modèle</span>
-                            <span class="text-xl">YOLOv11</span>
+                            <span class="text-xl font-bold">YOLOv11</span>
                         </div>
-                        <div class="bg-green-50 p-3 rounded-lg flex flex-col items-center">
+                        <div class="stat-card-green p-3 rounded-lg flex flex-col items-center">
                             <span class="text-green-600 font-semibold">FPS</span>
-                            <span class="text-xl" id="fps-counter">24</span>
+                            <span class="text-xl font-bold" id="fps-counter">24</span>
                         </div>
-                        <div class="bg-yellow-50 p-3 rounded-lg flex flex-col items-center">
+                        <div class="stat-card-yellow p-3 rounded-lg flex flex-col items-center">
                             <span class="text-yellow-600 font-semibold">Confiance</span>
-                            <span class="text-xl">85%</span>
+                            <span class="text-xl font-bold">85%</span>
                         </div>
-                        <div class="bg-purple-50 p-3 rounded-lg flex flex-col items-center">
+                        <div class="stat-card-purple p-3 rounded-lg flex flex-col items-center">
                             <span class="text-purple-600 font-semibold">Latence</span>
-                            <span class="text-xl">45ms</span>
+                            <span class="text-xl font-bold">45ms</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- Détections en temps réel -->
-                <div class="bg-white rounded-lg shadow-lg p-4 flex-grow">
+                <div class="ocp-card rounded-lg p-4 flex-grow">
                     <h3 class="text-lg font-semibold text-gray-800 mb-3">Détections en Temps Réel</h3>
                     <div class="overflow-auto max-h-64">
                         <table class="min-w-full">
@@ -141,7 +233,7 @@
                 </div>
 
                 <!-- Graphique de statistiques -->
-                <div class="bg-white rounded-lg shadow-lg p-4">
+                <div class="ocp-card rounded-lg p-4">
                     <h3 class="text-lg font-semibold text-gray-800 mb-3">Taux de Conformité</h3>
                     <canvas id="compliance-chart" height="200"></canvas>
                 </div>
@@ -149,7 +241,7 @@
         </div>
 
         <!-- Section Paramètres (cachée par défaut) -->
-        <div id="settings-panel" class="hidden mt-6 bg-white rounded-lg shadow-lg p-6">
+        <div id="settings-panel" class="hidden mt-6 ocp-card rounded-lg p-6">
             <div class="flex justify-between items-center mb-4">
                 <h2 class="text-xl font-semibold text-gray-800">Paramètres de Détection</h2>
                 <button class="text-gray-500" onclick="toggleSettings()">
@@ -211,7 +303,7 @@
                                     <label for="alert-visual">Alerte visuelle</label>
                                 </div>
                                 <div class="flex items-center">
-                                    <input type="checkbox" id="alert-email" class="mr-2">
+                                    <input type="checkbox" id="alert-email" checked class="mr-2">
                                     <label for="alert-email">Notification par email</label>
                                 </div>
                                 <div class="flex items-center">
@@ -219,6 +311,19 @@
                                     <label for="alert-sms">Notification par SMS</label>
                                 </div>
                             </div>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Adresse email pour les alertes</label>
+                            <input type="email" id="alert-email-address" class="w-full border border-gray-300 rounded px-3 py-2" placeholder="exemple@ocp.com" value="chaymaeelhamzaoui97@gmail.com" readonly>
+                            <p class="text-sm text-gray-500 mt-1">Email configuré pour recevoir les alertes de sécurité</p>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Mot de passe d'application Gmail (optionnel)</label>
+                            <input type="password" id="alert-email-password" class="w-full border border-gray-300 rounded px-3 py-2" placeholder="Entrez votre App Password Gmail">
+                            <p class="text-sm text-blue-600 mt-1">
+                                <i class="fas fa-info-circle mr-1"></i>
+                                <strong>Important:</strong> Pour envoyer des emails depuis Gmail, vous devez créer un <a href="https://myaccount.google.com/apppasswords" target="_blank" class="underline">App Password</a> (pas votre mot de passe Gmail normal)
+                            </p>
                         </div>
                         <div>
                             <label class="block text-gray-700 mb-2">Délai avant alerte</label>
@@ -234,18 +339,25 @@
             </div>
             
             <div class="mt-6 flex justify-end">
-                <button class="bg-gray-500 hover:bg-gray-600 text-white py-2 px-4 rounded mr-3">
+                <button class="bg-gray-500 hover:bg-gray-600 text-white py-2 px-4 rounded mr-3" onclick="toggleSettings()">
                     Annuler
                 </button>
-                <button class="bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded">
-                    Enregistrer les modifications
+                <button class="ocp-btn-primary text-white py-2 px-4 rounded" id="save-settings-btn" onclick="saveSettings()">
+                    <i class="fas fa-save mr-2"></i> Enregistrer les modifications
                 </button>
             </div>
         </div>
 
         <!-- Pied de page -->
-        <footer class="mt-8 text-center text-gray-500 text-sm">
-            <p>Système de Détection des Équipements de Sécurité v2.1 • Propulsé par YOLOv11</p>
+        <footer class="ocp-footer rounded-lg text-center">
+            <div class="flex items-center justify-center mb-2">
+                <svg class="ocp-logo" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+                    <text x="10" y="40" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="white">OCP</text>
+                    <circle cx="170" cy="30" r="12" fill="#FFCC00"/>
+                </svg>
+            </div>
+            <p class="text-sm mb-1">Système de Détection des Équipements de Sécurité v2.1</p>
+            <p class="text-sm">Propulsé par YOLOv11 • © 2025 OCP Group. Tous droits réservés.</p>
         </footer>
     </div>
 
@@ -348,27 +460,116 @@
             });
         }
 
+        // Variable globale pour suivre les alertes envoyées (pour éviter le spam)
+        let lastAlertTime = {};
+        const ALERT_COOLDOWN = 60000; // 60 secondes entre les alertes pour le même équipement
+
+        // Mapping inverse pour convertir les noms français en anglais
+        const equipmentReverseMap = {
+            "casque": "helmet",
+            "casque de sécurité": "helmet",
+            "gilet": "vest",
+            "gilet réfléchissant": "vest",
+            "gants": "gloves",
+            "bottes": "boots",
+            "chaussures de sécurité": "boots",
+            "shoes": "boots",
+            "lunettes": "goggles",
+            "lunettes de protection": "goggles",
+            "glasses": "goggles",
+            "safety-vest": "vest"
+        };
+        
+        // Fonction pour normaliser un label d'équipement
+        function normalizeEquipmentLabel(label) {
+            const lowerLabel = label.toLowerCase().trim();
+            
+            // D'abord vérifier le mapping inverse
+            if (equipmentReverseMap[lowerLabel]) {
+                return equipmentReverseMap[lowerLabel];
+            }
+            
+            // Ensuite vérifier si c'est déjà un label anglais valide
+            const requiredEquipment = ["helmet", "vest", "gloves", "boots", "goggles"];
+            if (requiredEquipment.includes(lowerLabel)) {
+                return lowerLabel;
+            }
+            
+            // Retourner le label original en minuscules
+            return lowerLabel;
+        }
+        
         // Fonction pour vérifier les équipements manquants et afficher une alerte
         function checkMissingEquipment(detections) {
-    // Liste officielle des PPE
-          const requiredEquipment = ["helmet", "vest", "gloves", "boots", "goggles"];
-    
-    // Labels détectés
-          const detectedLabels = detections.map(d => d.label.toLowerCase());
-    
-    // Équipements manquants
-          const missingEquipment = requiredEquipment.filter(eq => !detectedLabels.includes(eq));
-    
-          if (missingEquipment.length > 0) {
-        // Afficher tous les équipements manquants
-        const missingNames = missingEquipment.map(eq => equipmentMap[eq]?.type || eq);
-        document.getElementById('alert-zone').classList.remove('hidden');
-        document.getElementById('alert-message').textContent = `Alerte: ${missingNames.join(", ")} manquant(s) détecté(s)!`;
-          } else {
-        // Tout est conforme
-        document.getElementById('alert-zone').classList.add('hidden');
-      }
-    }
+            // Liste officielle des PPE
+            const requiredEquipment = ["helmet", "vest", "gloves", "boots", "goggles"];
+            
+            // Normaliser et mapper les labels détectés
+            const detectedLabels = detections.map(d => normalizeEquipmentLabel(d.label));
+            
+            // Équipements manquants
+            const missingEquipment = requiredEquipment.filter(eq => !detectedLabels.includes(eq));
+            
+            if (missingEquipment.length > 0) {
+                // Afficher tous les équipements manquants
+                const missingNames = missingEquipment.map(eq => equipmentMap[eq]?.type || eq);
+                document.getElementById('alert-zone').classList.remove('hidden');
+                document.getElementById('alert-message').textContent = `Alerte: ${missingNames.join(", ")} manquant(s) détecté(s)!`;
+                
+                // Envoyer un email d'alerte si activé
+                sendMissingEquipmentAlert(missingEquipment);
+            } else {
+                // Tout est conforme
+                document.getElementById('alert-zone').classList.add('hidden');
+            }
+        }
+        
+        // Fonction pour envoyer une alerte par email pour les EPI manquants
+        function sendMissingEquipmentAlert(missingEquipment) {
+            // Vérifier si l'email est activé
+            const emailCheckbox = document.getElementById('alert-email');
+            if (!emailCheckbox || !emailCheckbox.checked) {
+                return; // Email non activé
+            }
+            
+            // Créer une clé unique pour cette combinaison d'équipements manquants
+            const alertKey = missingEquipment.sort().join(',');
+            const now = Date.now();
+            
+            // Vérifier si on a déjà envoyé une alerte récemment pour cette combinaison
+            if (lastAlertTime[alertKey] && (now - lastAlertTime[alertKey]) < ALERT_COOLDOWN) {
+                return; // Trop récent, ne pas envoyer
+            }
+            
+            // Mettre à jour le temps de la dernière alerte
+            lastAlertTime[alertKey] = now;
+            
+            // Récupérer l'adresse email
+            const emailAddress = document.getElementById('alert-email-address')?.value || 'chaymaeelhamzaoui97@gmail.com';
+            
+            // Envoyer l'alerte au serveur
+            fetch('/send_alert', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    missing_equipment: missingEquipment,
+                    email_address: emailAddress
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    console.log('✅ Alerte email envoyée avec succès:', data.message);
+                } else {
+                    console.error('❌ Erreur lors de l\'envoi de l\'alerte:', data.message || data.error);
+                }
+            })
+            .catch(error => {
+                console.error('❌ Erreur lors de l\'envoi de l\'alerte:', error);
+            });
+        }
 
 
         // Fonction de secours pour simuler des détections si l'API échoue
@@ -400,6 +601,47 @@
         function toggleSettings() {
             const settingsPanel = document.getElementById('settings-panel');
             settingsPanel.classList.toggle('hidden');
+        }
+        
+        // Fonction pour sauvegarder les paramètres et envoyer un email de test
+        function saveSettings() {
+            const emailCheckbox = document.getElementById('alert-email');
+            const smsCheckbox = document.getElementById('alert-sms');
+            const emailAddress = document.getElementById('alert-email-address').value;
+            const emailPassword = document.getElementById('alert-email-password')?.value || '';
+            
+            // Préparer les données à envoyer
+            const settings = {
+                alert_email: emailCheckbox.checked,
+                alert_sms: smsCheckbox.checked,
+                alert_sound: document.getElementById('alert-sound').checked,
+                alert_visual: document.getElementById('alert-visual').checked,
+                email_address: emailAddress,
+                sender_password: emailPassword, // Ajouter le mot de passe si fourni
+                confidence_threshold: document.getElementById('confidence-slider').value
+            };
+            
+            // Envoyer les paramètres au serveur
+            fetch('/save_settings', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(settings)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('✅ Paramètres enregistrés avec succès!\n\nUn email de test a été envoyé à ' + emailAddress);
+                    toggleSettings();
+                } else {
+                    alert('❌ Erreur lors de l\'enregistrement: ' + (data.error || 'Erreur inconnue'));
+                }
+            })
+            .catch(error => {
+                console.error('Erreur:', error);
+                alert('❌ Erreur de communication avec le serveur');
+            });
         }
 
         // Mettre à jour l'affichage du slider de confiance
